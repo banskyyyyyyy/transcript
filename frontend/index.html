@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transkrip Kuliah</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>Transkrip Kuliah</header>
+<div class="app">
+  <aside>
+    <div class="card">
+      <label id="drop"><input type="file" id="file" accept="audio/*,video/*" multiple><b>Unggah rekaman</b><br><small>Seret beberapa file sekaligus atau klik</small></label>
+      <label class="opt">Bahasa
+        <select id="language"><option value="id">Bahasa Indonesia</option><option value="en">Inggris</option><option value="">Deteksi otomatis</option></select>
+      </label>
+      <label class="opt">Kualitas
+        <select id="model"><option value="base">Kilat (kurang akurat)</option><option value="small" selected>Cepat</option><option value="large-v3-turbo">Akurat (lebih lambat)</option></select>
+      </label>
+      <label class="opt"><input type="checkbox" id="diarize"> Pisahkan pembicara (lebih lama)</label>
+      <label class="opt" id="spk" hidden>Jumlah <input type="number" id="speakers" min="1" max="20" placeholder="otomatis"></label>
+      <button class="main" id="start" disabled>Buat transkrip</button>
+    </div>
+    <div class="card" id="queue" hidden></div>
+  </aside>
+  <main>
+    <div class="card mute" id="empty">Belum ada rekaman. Unggah file di panel unggah, lalu klik Buat transkrip.</div>
+    <div id="detail" hidden>
+      <div class="card top">
+        <h2 id="title"></h2>
+        <video id="player" controls></video>
+        <div class="tools">
+          <input type="search" id="search" placeholder="Cari di transkrip">
+          <button id="copy">Salin</button>
+          <button class="main" id="save">Unduh .docx</button>
+          <label><input type="checkbox" id="times" checked> Sertakan waktu</label>
+        </div>
+        <div class="tools" id="people"></div>
+      </div>
+      <div class="card"><p class="mute" id="state" role="status"></p><div id="blocks"></div></div>
+    </div>
+  </main>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
